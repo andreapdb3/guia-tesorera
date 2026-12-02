@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de la tesorera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, sereno, paciente; como una sobrina que explica con cariño
+   IDEA: un cuaderno de servicio a la luz de una vela, una idea por página
+   PICTURE: flor de loto dorada que brilla; cajita que se llena y se vacía hacia el banco
+   COLOUR and TYPE: azul noche profundo, dorado y marfil, rosa de loto; Cormorant Garamond + Nunito grande
+   LAYOUT: diapositivas a pantalla completa, una columna, botones grandes abajo */
+:root{color-scheme:dark;--bg:#0e1f44;--bg2:#17306a;--gold:#e2bf62;--gold2:#f6e1a4;--ink:#f7f1e3;--soft:#c3cfea;--lotus:#f4b8c8;--ok:#8fe3a6;--bad:#ff7a7a;
+--c1:#f0c75e;--c2:#7fc4ff;--c3:#8fe3a6;--c4:#ffa9c4;--c5:#c9a8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,#1d3a7c 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:20px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+.deck{position:fixed;inset:0 0 88px 0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:28px max(5vw,18px) 32px;display:flex}
+.in{margin:auto;width:100%;max-width:760px;text-align:center}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--gold2);line-height:1.08;text-wrap:balance;margin:.2em 0 .5em}
+h1{font-size:clamp(38px,8vw,58px)}
+h2{font-size:clamp(32px,6.5vw,48px)}
+p{margin:.5em auto;max-width:34em}
+.big{font-size:clamp(22px,4.2vw,27px)}
+.soft{color:var(--soft)}
+b,.gold{color:var(--gold2)}
+.left{text-align:left}
+/* aparecer lentamente */
+.slide .fx{opacity:0;transform:translateY(14px)}
+.slide.on .fx{animation:up 1.1s ease forwards}
+.slide.on .fx:nth-child(2){animation-delay:.35s}.slide.on .fx:nth-child(3){animation-delay:.7s}
+.slide.on .fx:nth-child(4){animation-delay:1.05s}.slide.on .fx:nth-child(5){animation-delay:1.4s}.slide.on .fx:nth-child(6){animation-delay:1.75s}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(226,191,98,.35))}50%{filter:drop-shadow(0 0 26px rgba(246,225,164,.75))}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg);opacity:1}50%{transform:scale(1.06) rotate(1.5deg);opacity:.85}}
+.candle{display:inline-block;font-size:1.6em;animation:flick 2.4s ease-in-out infinite}
+/* portada */
+.frame{width:min(62vw,250px);aspect-ratio:1;margin:6px auto 14px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle,#24448c,#0f2350);display:grid;place-items:center;overflow:hidden;animation:glow 5s ease-in-out infinite}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame svg{width:82%}
+.photo{display:inline-block;margin-top:4px;font-size:16px;color:var(--soft);border:1px dashed rgba(195,207,234,.5);border-radius:30px;padding:10px 18px;cursor:pointer;min-height:44px}
+.photo input{display:none}
+/* cajas y tarjetas */
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(226,191,98,.35);border-radius:18px;padding:18px 20px;margin:14px auto;text-align:left}
+.chips{display:grid;gap:12px;margin:18px auto;max-width:520px}
+.chip{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 16px;text-align:left;border-left:0;font-size:19px}
+.slide.on .chip{opacity:0;animation:up .9s ease forwards}
+.slide.on .chip:nth-child(1){animation-delay:.6s}.slide.on .chip:nth-child(2){animation-delay:1.8s}.slide.on .chip:nth-child(3){animation-delay:3s}
+.box{position:relative;width:200px;height:190px;margin:8px auto 0}
+.box .body{position:absolute;bottom:0;left:0;right:0;height:130px;border:4px solid var(--gold);border-top:0;border-radius:0 0 16px 16px;background:rgba(226,191,98,.08);overflow:hidden}
+.box .fill{position:absolute;bottom:0;left:0;right:0;height:0;background:repeating-linear-gradient(-12deg,#5f9e6e 0 12px,#72b381 12px 24px)}
+.box .rim{position:absolute;left:-10px;right:-10px;top:56px;height:8px;background:var(--gold);border-radius:6px}
+.box .tag{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-weight:700;font-size:14px;color:#10224a;background:var(--gold2);margin:0 26px;border-radius:8px;z-index:2;padding:2px 0}
+.box .drop{position:absolute;left:50%;top:-10px;font-size:30px;opacity:0}
+.s-fill.on .fill{animation:fill 3.6s ease forwards .4s}
+@keyframes fill{0%{height:0}30%{height:28%}60%{height:55%}100%{height:82%}}
+.s-fill.on .drop{animation:drop 1s ease-in forwards}
+.s-fill.on .d1{animation-delay:.6s;margin-left:-40px}.s-fill.on .d2{animation-delay:1.8s;margin-left:-14px}.s-fill.on .d3{animation-delay:3s;margin-left:12px}
+@keyframes drop{0%{opacity:0;transform:translateY(-30px)}25%{opacity:1}100%{opacity:0;transform:translateY(110px)}}
+.lane{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto}
+.lane .box{margin:0;transform:scale(.8)}
+.road{position:relative;flex:1;max-width:240px;height:60px;border-bottom:3px dotted rgba(226,191,98,.5)}
+.road span{position:absolute;left:0;top:8px;font-size:34px;opacity:0}
+.s-bank.on .road span{animation:fly 2.6s ease-in-out infinite}
+.s-bank.on .road span:nth-child(2){animation-delay:.9s}.s-bank.on .road span:nth-child(3){animation-delay:1.8s}
+@keyframes fly{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 36px);opacity:0}}
+.s-bank .fill{height:82%}
+.s-bank.on .fill{animation:empty 4s ease forwards .6s}
+@keyframes empty{to{height:30%}}
+.bank{font-size:64px;line-height:1}
+.bank small{display:block;font-size:14px;color:var(--soft);max-width:110px;line-height:1.3}
+/* cuadro del informe */
+table{border-collapse:collapse;width:100%;font-size:18px}
+td,th{padding:10px 10px;border-bottom:1px solid rgba(195,207,234,.2);text-align:left;vertical-align:top}
+th{color:var(--gold2);font-weight:700}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cell{font-weight:700;color:var(--gold);white-space:nowrap}
+.rep tr{transition:background .6s,opacity .6s}
+.rep.pick tr{opacity:.45}
+.rep.pick tr.hi{opacity:1;background:rgba(226,191,98,.18)}
+.scene{font-size:clamp(34px,8vw,48px);letter-spacing:.08em;margin:14px 0 4px}
+.scroll{overflow-x:auto}
+.book td,.book th{font-size:16px;white-space:nowrap}
+.book .col{display:block;font-size:13px;color:var(--soft);font-weight:400}
+/* fórmulas */
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(15px,3.4vw,19px);line-height:2.1;background:#081736;border:1px solid rgba(226,191,98,.35);border-radius:14px;padding:14px 16px;text-align:left;overflow-wrap:anywhere;margin:14px auto}
+.part{border:0;font:inherit;cursor:pointer;border-radius:8px;padding:3px 4px;color:#0b1a3a;font-weight:700}
+.part.p1{background:var(--c1)}.part.p2{background:var(--c2)}.part.p3{background:var(--c3)}.part.p4{background:var(--c4)}.part.p5{background:var(--c5)}.part.p0{background:var(--gold2)}
+.part:focus-visible,.btn:focus-visible,.sign:focus-visible,.bad:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.explain{min-height:110px;font-size:19px}
+.explain .k{font-weight:700}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.sign{background:rgba(255,255,255,.07);border:1px solid rgba(226,191,98,.4);border-radius:16px;color:var(--ink);font:inherit;padding:14px 10px;cursor:pointer;min-height:118px;transition:background .5s}
+.sign .s{display:block;font-family:ui-monospace,Menlo,monospace;font-size:38px;color:var(--gold2);font-weight:700}
+.sign .m{display:none;font-size:16px;line-height:1.35}
+.sign.open{background:rgba(226,191,98,.16)}.sign.open .m{display:block;animation:up .6s ease forwards}.sign.open .h{display:none}
+.sign .h{font-size:14px;color:var(--soft)}
+.bad{font:inherit;border:0;background:rgba(255,122,122,.18);color:var(--bad);border-radius:8px;padding:2px 4px;cursor:pointer;font-weight:700;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{background:rgba(255,122,122,.45);color:#fff}}
+.fixed{color:var(--ok);background:rgba(143,227,166,.15);border-radius:8px;padding:2px 4px;font-weight:700}
+.gone{color:var(--soft);text-decoration:line-through;opacity:.6}
+.notes{list-style:none;padding:0;margin:10px 0;text-align:left}
+.notes li{background:rgba(143,227,166,.1);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:18px;animation:up .7s ease forwards}
+.count{font-weight:700;color:var(--gold2)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:40px;padding:12px 26px;min-height:52px;cursor:pointer;background:var(--gold);color:#10224a}
+.btn.ghost{background:transparent;color:var(--gold2);border:2px solid var(--gold)}
+.steps{text-align:left;padding-left:1.4em;margin:10px auto;max-width:32em}
+.steps li{margin:12px 0}
+.ok{color:var(--ok);font-weight:700}
+/* navegación */
+nav{position:fixed;left:0;right:0;bottom:0;height:88px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(4vw,12px);background:rgba(8,20,48,.92);border-top:1px solid rgba(226,191,98,.3)}
+nav .btn{min-width:130px;min-height:58px;font-size:20px}
+nav .btn:disabled{opacity:.3;cursor:default}
+#pos{color:var(--soft);font-size:17px;white-space:nowrap}
+.petal{position:fixed;top:-60px;font-size:34px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(calc(100vh + 80px)) rotate(200deg)}}
+@media(max-width:520px){body{font-size:19px}nav .btn{min-width:112px;font-size:18px;padding:10px 14px}.book td,.book th{font-size:14px;padding:8px 6px}table{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.slide .fx,.slide.on .chip,.slide.on .fx{opacity:1;transform:none}.s-fill .fill{height:82%}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-live="polite">
+
+<!-- 1 Portada -->
+<section class="slide"><div class="in">
+  <div class="frame fx" id="frame" aria-label="Espacio para la foto">
+    <svg viewBox="0 0 200 150" aria-hidden="true">
+      <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7ef"/><stop offset="1" stop-color="#e9a3b8"/></linearGradient>
+      <linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e1a4"/><stop offset="1" stop-color="#d9a94a"/></linearGradient></defs>
+      <g transform="translate(0,4)">
+        <path d="M100 118 C70 112 30 100 14 82 C40 80 76 96 100 118Z" fill="url(#pg2)" opacity=".9"/>
+        <path d="M100 118 C130 112 170 100 186 82 C160 80 124 96 100 118Z" fill="url(#pg2)" opacity=".9"/>
+        <path d="M100 118 C72 104 48 76 44 46 C70 58 92 88 100 118Z" fill="url(#pg)"/>
+        <path d="M100 118 C128 104 152 76 156 46 C130 58 108 88 100 118Z" fill="url(#pg)"/>
+        <path d="M100 118 C82 96 74 62 82 30 C96 50 104 86 100 118Z" fill="url(#pg)"/>
+        <path d="M100 118 C118 96 126 62 118 30 C104 50 96 86 100 118Z" fill="url(#pg)"/>
+        <path d="M100 118 C88 88 88 40 100 10 C112 40 112 88 100 118Z" fill="#fdf1f5"/>
+        <path d="M30 130 C70 124 130 124 170 130" stroke="#e2bf62" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <h1 class="fx">La Caja General, paso a paso</h1>
+  <p class="big soft fx">Asociación de Autorrealización · Sede Bogotá</p>
+  <label class="photo fx">📷 Toca aquí para poner una foto<input type="file" id="pic" accept="image/*"></label>
+</div></section>
+
+<!-- 2 Bienvenida -->
+<section class="slide"><div class="in">
+  <div class="fx"><span class="candle">🕯️</span></div>
+  <h2 class="fx">Tu servicio como tesorera es muy valioso 🙏</h2>
+  <p class="big fx">Vamos paso a paso, sin afanes.</p>
+  <p class="fx soft">Toca <b>Siguiente</b> cuando estés lista. Puedes volver atrás todas las veces que quieras.</p>
+</div></section>
+
+<!-- 3 Caja que se llena -->
+<section class="slide s-fill"><div class="in">
+  <h2 class="fx">La Caja General es como una cajita</h2>
+  <p class="fx">En ella entra el dinero <b>en efectivo</b> que recibe la Asociación.</p>
+  <div class="box" aria-hidden="true"><span class="drop d1">💵</span><span class="drop d2">💵</span><span class="drop d3">💵</span><div class="rim"></div><div class="body"><div class="fill"></div><div class="tag">CAJA GENERAL</div></div></div>
+  <div class="chips">
+    <div class="chip">🙏 Ofrendas del jueves y del domingo</div>
+    <div class="chip">📚 Inciensos y libros pagados en efectivo</div>
+    <div class="chip">☕ Kermés, desayuno de confraternidad, baúles y cofres</div>
+  </div>
+</div></section>
+
+<!-- 4 De la caja al banco -->
+<section class="slide s-bank"><div class="in">
+  <h2 class="fx">De la cajita, la plata va al banco</h2>
+  <div class="lane" aria-hidden="true">
+    <div class="box"><div class="rim"></div><div class="body"><div class="fill"></div><div class="tag">CAJA</div></div></div>
+    <div class="road"><span>💵</span><span>💵</span><span>💵</span></div>
+    <div class="bank">🏦<small>Banco Caja Social</small></div>
+  </div>
+  <p class="fx big">Tú sacas el efectivo de la caja y lo <b>consignas</b> en la cuenta de ahorros del Banco Caja Social.</p>
+  <p class="fx soft">Por eso la caja queda con menos plata: esa plata no se perdió, se fue a guardar al banco.</p>
+</div></section>
+
+<!-- 5 El cuadro -->
+<section class="slide"><div class="in">
+  <h2 class="fx">El cuadro "Caja General" tiene 4 renglones</h2>
+  <div class="card fx"><table class="rep"><tbody>
+    <tr><td class="cell">N8</td><td>Saldo Caja General</td><td>📦 lo que había</td></tr>
+    <tr><td class="cell">N9</td><td>Gasto Caja General</td><td>🏦 lo que salió</td></tr>
+    <tr><td class="cell">N10</td><td>Abono Caja General</td><td>🙏 lo que entró</td></tr>
+    <tr><td class="cell">N11</td><td>Subtotal Caja General</td><td>✨ lo que queda</td></tr>
+  </tbody></table></div>
+  <p class="fx soft">Veamos uno por uno, con la cajita.</p>
+</div></section>
+
+<!-- 6 N8 -->
+<section class="slide"><div class="in">
+  <h2 class="fx">N8 · Saldo: lo que había</h2>
+  <div class="scene fx" aria-hidden="true">🗓️ ➜ 📦</div>
+  <p class="big fx">Es lo que quedó guardado en la caja <b>el mes pasado</b>.</p>
+  <p class="fx">No tienes que escribirlo: Excel lo trae solito de la hoja de <b>OCTUBRE</b>.</p>
+</div></section>
+
+<!-- 7 N9 -->
+<section class="slide"><div class="in">
+  <h2 class="fx">N9 · Gasto: lo que salió</h2>
+  <div class="scene fx" aria-hidden="true">📦 ➜ 💵 ➜ 🏦</div>
+  <p class="big fx">Es la plata que sacaste de la caja para <b>consignarla en el banco</b>.</p>
+  <p class="fx soft">Se llama "gasto" porque sale de la caja, aunque la plata sigue siendo de la Asociación.</p>
+</div></section>
+
+<!-- 8 N10 -->
+<section class="slide"><div class="in">
+  <h2 class="fx">N10 · Abono: lo que entró</h2>
+  <div class="scene fx" aria-hidden="true">🙏 📚 ➜ 📦</div>
+  <p class="big fx">Es lo que entró a la caja <b>este mes</b>: ofrendas y ventas en efectivo.</p>
+</div></section>
+
+<!-- 9 N11 -->
+<section class="slide"><div class="in">
+  <h2 class="fx">N11 · Subtotal: lo que queda</h2>
+  <p class="big fx">lo que había <b>−</b> lo que salió <b>+</b> lo que entró</p>
+  <div class="card fx"><p style="margin:0">Un ejemplo con números pequeñitos:</p>
+    <p class="big" style="margin:.4em 0 0">Había <b>10</b> 📦, salieron <b>3</b> 🏦, entraron <b>5</b> 🙏<br>10 − 3 + 5 = <b>12</b> ✨</p></div>
+  <p class="fx soft">Eso es todo lo que hace el renglón N11.</p>
+</div></section>
+
+<!-- 10 Cuaderno -->
+<section class="slide"><div class="in">
+  <h2 class="fx">¿De dónde saca Excel los números?</h2>
+  <p class="fx">De la hoja <b>"REGISTRO ANUAL 2026"</b>. Es como el cuaderno donde se anota cada recibo, renglón por renglón.</p>
+  <div class="card scroll fx"><table class="book">
+    <thead><tr><th>Fecha<span class="col">columna B</span></th><th>Recibo<span class="col">columna C</span></th><th>¿Dónde está la plata?<span class="col">columna E</span></th><th>Concepto<span class="col">columna F</span></th><th class="num">Valor<span class="col">columna G</span></th></tr></thead>
+    <tbody>
+      <tr><td>2/nov</td><td>RDC18058</td><td>Caja General</td><td>OFRENDA DOMINGO</td><td class="num">789.000</td></tr>
+      <tr><td>nov</td><td><b>CONSIGN</b></td><td>Cta. Ahorros BCS</td><td class="soft">consignación</td><td class="num">1.541.000</td></tr>
+      <tr><td>nov</td><td>ELE1314</td><td>Caja General</td><td>LIBROS</td><td class="num">65.000</td></tr>
+    </tbody></table></div>
+  <p class="fx soft">Cuando es una consignación, en la columna C no va número de recibo sino la palabra <b>CONSIGN</b>.</p>
+</div></section>
+
+<!-- 11 El ayudante -->
+<section class="slide"><div class="in">
+  <h2 class="fx">La fórmula es como pedirle un favor a un ayudante</h2>
+  <div class="card fx"><p class="big" style="margin:0">"Ve al cuaderno 📒, busca solo los renglones que digan <b>Caja General</b>, solo de <b>noviembre</b>, y súmame los valores 🧮."</p></div>
+  <p class="fx">Ese favor, en el idioma de Excel, se llama</p>
+  <p class="fx big"><b>SUMAR.SI.CONJUNTO</b></p>
+  <p class="fx soft">"Sumar si se cumplen varias condiciones al mismo tiempo."</p>
+</div></section>
+
+<!-- 12 Partes de colores -->
+<section class="slide"><div class="in">
+  <h2 class="fx">Cada color es una parte del favor</h2>
+  <p class="fx soft">Toca cada color para ver qué significa 👆</p>
+  <div class="f fx" id="parts"></div>
+  <div class="card explain fx" id="partInfo"><span class="soft">Aquí aparece la explicación.</span></div>
+</div></section>
+
+<!-- 13 Signos -->
+<section class="slide"><div class="in">
+  <h2 class="fx">Los signos de las fórmulas</h2>
+  <p class="fx soft">Toca cada tarjeta 👆</p>
+  <div class="signs fx" id="signs"></div>
+</div></section>
+
+<!-- 14 Juego N9 -->
+<section class="slide"><div class="in">
+  <h2 class="fx">Juego: encuentra los errores de N9</h2>
+  <p class="fx">Las partes que parpadean en rojo están malas. Tócalas para arreglarlas. <span class="count" id="c9"></span></p>
+  <div class="f fx" id="g9"></div>
+  <ul class="notes" id="n9"></ul>
+  <p class="fx"><button class="btn ghost" data-reset="9">Volver a jugar</button></p>
+</div></section>
+
+<!-- 15 Juego N10 -->
+<section class="slide"><div class="in">
+  <h2 class="fx">Juego: el error de N10</h2>
+  <p class="fx">Esta tenía un solo error. ¿Lo ves parpadear? <span class="count" id="c10"></span></p>
+  <div class="f fx" id="g10"></div>
+  <ul class="notes" id="n10"></ul>
+  <p class="fx"><button class="btn ghost" data-reset="10">Volver a jugar</button></p>
+</div></section>
+
+<!-- 16 N11 estaba bien -->
+<section class="slide"><div class="in">
+  <h2 class="fx">N11 estaba bien desde el principio ✅</h2>
+  <div class="f fx" style="text-align:center;font-size:24px">=N8-N9+N10</div>
+  <p class="big fx">Solo mostraba error porque N9 y N10 estaban dañadas.</p>
+  <p class="fx">Es como una receta: si dos ingredientes vienen malos, el plato sale mal aunque la receta esté perfecta. Al arreglar N9 y N10, <b>N11 se arregla sola</b>.</p>
+</div></section>
+
+<!-- 17 Fórmulas correctas -->
+<section class="slide"><div class="in">
+  <h2 class="fx">Las fórmulas correctas</h2>
+  <div class="card fx"><p style="margin:0 0 4px"><b>N9</b> · Gasto (consignaciones)</p><div class="f" id="f9"></div><button class="btn" data-copy="f9">📋 Copiar N9</button></div>
+  <div class="card fx"><p style="margin:0 0 4px"><b>N10</b> · Abono (lo que entró a la caja)</p><div class="f" id="f10"></div><button class="btn" data-copy="f10">📋 Copiar N10</button></div>
+</div></section>
+
+<!-- 18 Cómo pegarlas -->
+<section class="slide"><div class="in">
+  <h2 class="fx">Cómo pegar la fórmula</h2>
+  <ol class="steps big fx">
+    <li>Haz clic en la celda (por ejemplo <b>N9</b>).</li>
+    <li>Haz clic en la barra larga de arriba que dice <b>fx</b>.</li>
+    <li>Pega la fórmula (clic derecho ➜ Pegar, o Ctrl + V).</li>
+    <li>Presiona <b>Enter</b>. ¡Listo! 🎉</li>
+  </ol>
+  <div class="card fx"><p style="margin:0">💡 Si en la celda se ve el <b>texto</b> de la fórmula en vez del número: clic derecho en la celda ➜ <b>Formato de celdas</b> ➜ <b>General</b> ➜ Aceptar. Luego vuelve a pegarla.</p></div>
+</div></section>
+
+<!-- 19 Noviembre -->
+<section class="slide"><div class="in">
+  <h2 class="fx">Así debe quedar noviembre</h2>
+  <div class="card fx"><table><tbody>
+    <tr><td class="cell">N8</td><td>📦 Saldo</td><td class="num">0</td></tr>
+    <tr><td class="cell">N9</td><td>🏦 Gasto <span class="soft">(3 consignaciones)</span></td><td class="num">2.806.000</td></tr>
+    <tr><td class="cell">N10</td><td>🙏 Abono</td><td class="num">5.430.000</td></tr>
+    <tr><td class="cell">N11</td><td>✨ Subtotal</td><td class="num"><b>2.624.000</b></td></tr>
+  </tbody></table></div>
+  <p class="fx">0 − 2.806.000 + 5.430.000 = <b>2.624.000</b></p>
+  <p class="fx soft">Compara con tu cuadro. Si algún número no te coincide, lo revisamos juntas con calma 💛</p>
+</div></section>
+
+<!-- 20 Cierre -->
+<section class="slide" id="last"><div class="in">
+  <div class="fx"><span class="candle">🕯️</span> <span style="font-size:1.6em">🪷</span> <span class="candle">🕯️</span></div>
+  <h1 class="fx">Gracias por tu servicio 🙏</h1>
+  <p class="big fx">Hoy aprendiste algo nuevo, y eso también es una ofrenda.</p>
+</div></section>
+
+</main>
+
+<nav>
+  <button class="btn ghost" id="prev" aria-label="Pantalla anterior">← Atrás</button>
+  <span id="pos">1 / 20</span>
+  <button class="btn" id="next" aria-label="Pantalla siguiente">Siguiente →</button>
+</nav>
+
+<script>
+{
+const H="'REGISTRO ANUAL 2026'";
+const F9="=SUMAR.SI.CONJUNTO("+H+"!G:G;"+H+"!C:C;\"CONSIGN\";"+H+"!B:B;\">=\"&$C$3;"+H+"!B:B;\"<=\"&$C$4)";
+const F10="=SUMAR.SI.CONJUNTO("+H+"!G:G;"+H+"!E:E;\"Caja General\";"+H+"!B:B;\">=\"&$C$3;"+H+"!B:B;\"<=\"&$C$4)";
+const deck=document.getElementById('deck'),slides=[...deck.children],prev=document.getElementById('prev'),next=document.getElementById('next'),pos=document.getElementById('pos');
+let cur=-1;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+/* navegación */
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
+function mark(){const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i===cur)return;cur=i;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  pos.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;
+  next.textContent=i===slides.length-1?'Inicio ↺':'Siguiente →';
+  if(slides[i].id==='last')petals()}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===slides.length-1?0:cur+1);
+let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(mark,80)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',()=>{const c=cur;cur=-1;deck.style.scrollBehavior='auto';slides[Math.max(c,0)].scrollIntoView({inline:'start',block:'nearest'});deck.style.scrollBehavior='';mark()});
+
+/* foto de portada */
+const frame=document.getElementById('frame');
+function setPic(src){const img=new Image();img.alt='Foto de portada';img.src=src;frame.replaceChildren(img)}
+try{const s=localStorage.getItem('fotoPortada');if(s)setPic(s)}catch(e){}
+document.getElementById('pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setPic(r.result);try{localStorage.setItem('fotoPortada',r.result)}catch(x){}};r.readAsDataURL(f)};
+
+/* partes de colores */
+const parts=[
+ ['p0','SUMAR.SI.CONJUNTO','El nombre del favor: "sumar si se cumplen varias condiciones a la vez".'],
+ ['p1',H+'!G:G','Qué sumar: los valores de la columna G (la plata) del cuaderno.'],
+ ['p2',H+'!E:E','Dónde buscar: la columna E, la que dice dónde está la plata.'],
+ ['p3','"Caja General"','Qué buscar: solo los renglones que digan Caja General.'],
+ ['p4',H+'!B:B;">="&$C$3','Desde: solo fechas (columna B) iguales o después de la fecha que está en C3, el primer día del mes.'],
+ ['p5',H+'!B:B;"<="&$C$4','Hasta: solo fechas iguales o antes de la fecha que está en C4, el último día del mes.']];
+const pb=document.getElementById('parts'),pi=document.getElementById('partInfo');
+pb.append('=');
+parts.forEach(([c,txt,why],k)=>{const b=el('button','part '+c,txt);b.onclick=()=>{pi.replaceChildren(el('span','k',txt),el('br'),why)};pb.append(b);
+  pb.append(k===0?'(':(k<parts.length-1?';':''))});
+pb.append(')');
+
+/* signos */
+const signs=[['=','Empieza la fórmula. Sin él, Excel cree que es texto.'],[';','Separa las partes, como una coma en una lista.'],['!','Separa el nombre de la hoja de la columna.'],["' '",'Encierran el nombre de la hoja (porque tiene espacios).'],['" "','Encierran palabras, como "Caja General".'],['&','Une dos cosas, por ejemplo ">=" con la fecha de C3.'],['$','Fija la celda como un alfiler 📌 para que no se mueva.'],[':','Toda la columna: G:G es la columna G completica.']];
+const sg=document.getElementById('signs');
+signs.forEach(([s,m])=>{const b=el('button','sign');b.append(el('span','s',s),el('span','h','toca'),el('span','m',m));b.onclick=()=>b.classList.toggle('open');sg.append(b)});
+
+/* juegos de errores */
+const games={
+ 9:[{t:'='},{t:'SUMAR.SI',fix:'SUMAR.SI.CONJUNTO',why:'Debía ser SUMAR.SI.CONJUNTO, porque le pedimos varias condiciones (la palabra y las fechas).'},{t:'('},{t:'O2',fix:null,why:'Ese "O2" se coló por accidente. Sobra.'},{t:H+'!G:G;'+H},{t:';',fix:'!',why:'Entre el nombre de la hoja y la columna va el signo ! y no el punto y coma.'},{t:'D:D',fix:'C:C',why:'La palabra CONSIGN está anotada en la columna C, no en la D.'},{t:'; "CONSIGN"'},{t:' ⚠️ ¿falta algo? ',fix:';'+H+'!B:B;">="&$C$3;'+H+'!B:B;"<="&$C$4',why:'Faltaban las fechas. Sin ellas, Excel sumaba las consignaciones de todo el año y no solo las de noviembre.'},{t:')'}],
+ 10:[{t:'=SUMAR.SI.CONJUNTO('+H+'!G:G;'+H+'!E:E;"Caja general"; '},{t:"2026'!B:B",fix:H+'!B:B',why:"Se borró parte del nombre de la hoja. Decía 2026'!B:B y debe decir 'REGISTRO ANUAL 2026'!B:B"},{t:';">="&$C$3;'+H+'!B:B;"<="&$C$4)'}]};
+const finals={9:F9,10:F10};
+function build(n){const box=document.getElementById('g'+n),notes=document.getElementById('n'+n),cnt=document.getElementById('c'+n);
+  const list=games[n],total=list.filter(x=>'fix' in x).length;let found=0;
+  box.replaceChildren();notes.replaceChildren();cnt.textContent='0 de '+total;
+  list.forEach(x=>{if(!('fix' in x)){box.append(x.t);return}
+    const b=el('button','bad',x.t);b.onclick=()=>{const s=x.fix===null?el('span','gone',x.t):el('span','fixed',x.fix);b.replaceWith(s);
+      notes.append(el('li','','✅ '+x.why));found++;cnt.textContent=found+' de '+total;
+      if(found===total){const li=el('li','');li.append(el('b','','¡Muy bien! 🌟 Así quedó:'));li.append(el('div','f',finals[n]));notes.append(li)}};
+    box.append(b)})}
+build(9);build(10);
+document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>build(b.dataset.reset));
+
+/* copiar */
+document.getElementById('f9').textContent=F9;document.getElementById('f10').textContent=F10;
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const txt=document.getElementById(b.dataset.copy).textContent,old=b.textContent;
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(x){}}
+  b.textContent=ok?'✅ ¡Copiada! Ahora pégala en Excel':'Mantén presionada la fórmula para copiarla';setTimeout(()=>b.textContent=old,3500)});
+
+/* flores que caen */
+function petals(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<18;i++){const p=el('span','petal','🪷');p.style.left=(Math.random()*94)+'vw';p.style.animationDuration=(6+Math.random()*5)+'s';p.style.animationDelay=(Math.random()*4)+'s';p.style.fontSize=(22+Math.random()*20)+'px';document.body.append(p);setTimeout(()=>p.remove(),16000)}}
+
+mark();
+}
+</script>
+</body>
+</html>
